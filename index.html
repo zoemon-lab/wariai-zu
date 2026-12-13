@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<title>ワリアイズ｜割合・比・速さを、数直線図とテープ図にして考える</title>
+<meta name="description" content="「もとにする量・くらべる量・割合」のうち2つを入れると、上が量・下が割合の2本の数直線（数直線図）を目もりの比をそろえてかき、残り1つを式つきで求めます。比で分ける・比の値はテープ図、速さは道のりと時間の数直線。練習は、文章題の数がそれぞれ何にあたるかを選ぶ → 図ができる → 式をえらぶ → 答える、の3ステップ。百分率・歩合・小数の言いかえ表、印刷プリントつき。">
+<meta name="theme-color" content="#ea580c">
+<meta property="og:title" content="ワリアイズ｜割合・比・速さを、数直線図とテープ図にして考える">
+<meta property="og:type" content="website">
+<meta property="og:description" content="「もとにする量・くらべる量・割合」のうち2つを入れると、上が量・下が割合の2本の数直線（数直線図）を目もりの比をそろえてかき、残り1つを式つきで求めます。比で分ける・比の値はテープ図、速さは道のりと時間の数直線。練習は、文章題の数がそれぞれ何にあたるかを選ぶ → 図ができる → 式をえらぶ → 答える、の3ステップ。百分率・歩合・小数の言いかえ表、印刷プリントつき。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ワリアイズ">
+<style id="pagecss">@page{size:A4 portrait;margin:10mm}</style>
+<style>
+:root{--a:#ea580c}
+:root{
+  --bg:#f4f6f8; --card:#fff; --text:#1f2a30; --muted:#67757d; --line:#e0e6ea; --line2:#bccad2;
+  --a3:color-mix(in srgb,var(--a) 13%,#fff); --a2:color-mix(in srgb,var(--a) 78%,#000);
+  --r:#e0453a; --b:#2f6fd6; --o:#f08a24; --g:#22a06b;
+  --shadow:0 6px 24px rgba(20,40,60,.08); --rad:18px;
+  --font:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1417;--card:#181f23;--text:#e5ecef;--muted:#98a6ad;--line:#2a3439;--line2:#45535a;
+    --a3:color-mix(in srgb,var(--a) 22%,#181f23);--a2:color-mix(in srgb,var(--a) 60%,#fff);--shadow:0 6px 24px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hide{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 14px calc(60px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;cursor:pointer}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none;font-family:"Hiragino Sans",sans-serif}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
+nav.tabs button{flex:none;padding:9px 15px;border-radius:999px;font-weight:800;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+nav.tabs button.on{background:var(--a);border-color:var(--a);color:#fff}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px;border:1px solid var(--line)}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.card h2 .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+.card h2 .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:14px 0 6px}
+.muted{color:var(--muted)}.small{font-size:13px}.b{font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbl{font-weight:800;font-size:13.5px;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:800;background:var(--a3);color:var(--a2);white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--a);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.warn{background:var(--r);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:800;border:2px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
+.chip.sm{padding:3px 9px;font-size:12.5px}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap;border:1px solid var(--line)}
+.seg button{padding:6px 11px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--a2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.inp{border:2px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);min-width:0}
+.inp:focus{outline:none;border-color:var(--a)}
+.w100{width:100%}.w4{width:4.5em}.w6{width:6.5em}.w9{width:9.5em}.w12{width:13em}.w16{width:17em}
+input[type=date].inp{width:10.2em;padding:6px 6px}
+input[type=time].inp{width:7em;padding:6px 6px}
+textarea.inp{width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.ck{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ck input{width:18px;height:18px;accent-color:var(--a)}
+.xbtn{width:30px;height:30px;border-radius:50%;color:var(--muted);font-weight:900;flex:none}
+.xbtn:hover{background:#ffe3e7;color:var(--r)}
+.note{background:var(--a3);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+.warnbox{background:#fff3e0;color:#8a4b00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+@media (prefers-color-scheme:dark){.warnbox{background:#3a2a12;color:#ffcf8a}}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.badge.on{background:var(--a3);color:var(--a2);border-color:transparent}
+.tblw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;background:var(--card)}
+.t th,.t td{border:1px solid var(--line);padding:5px 8px;font-size:14px;vertical-align:middle}
+.t th{background:var(--bg);font-size:13px;text-align:left}
+.t td.n,.t th.n{text-align:center}
+.t input.inp{padding:4px 6px;border-radius:8px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.stat>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:800}
+footer{margin-top:20px;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg-h{padding:14px 18px;font-weight:900;font-size:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dlg-b{padding:14px 18px;max-height:70vh;overflow:auto}
+.dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#1f2a30;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:99;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+#toast button{color:#9ee7ff;font-weight:900}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .wrap,dialog,#toast{display:none!important}
+  #print{display:block;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+}
+@media (max-width:560px){.card{padding:14px 12px}.logo{font-size:19px}}
+
+/* ===== このアプリ ===== */
+.zu{background:#fff;border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+.zu svg{display:block;width:100%;height:auto;min-width:520px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.three>*{min-width:0}
+@media(max-width:700px){.three{grid-template-columns:1fr}}
+.box{border:2px solid var(--line);border-radius:12px;padding:10px}
+.box .lb{font-size:13px;font-weight:800;color:#9a3412}
+.box input{font-size:20px;font-weight:800;width:100%}
+.ans{font-size:22px;font-weight:900;color:#c2410c}
+.wp{font-size:18px;line-height:1.9}
+.wp .nm{display:inline-block;padding:0 6px;border-radius:6px;background:#ffedd5;font-weight:900}
+.st{border-left:4px solid var(--line);padding:4px 0 4px 12px;margin:10px 0}
+.st.on{border-color:var(--a)}.st.dn{border-color:#16a34a}
+.fb{display:flex;gap:8px;flex-wrap:wrap}
+.fb button{padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.fb button.ok{border-color:#16a34a;background:#dcfce7}.fb button.ng{border-color:#dc2626;background:#fee2e2}
+.pc td,.pc th{text-align:center;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"><div class="ic">%</div><div>ワリアイズ<small>割合の図</small></div></div>
+    <div class="hdr-r" id="hdrR"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <footer class="small muted">データはこの端末（ブラウザ）の中だけに保存され、どこにも送信されません。ときどき「バックアップ」から書き出しを。</footer>
+</div>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast"><span id="toastMsg"></span><button id="toastBtn" class="hide"></button></div>
+<script>
+'use strict';
+/* ===== 共通の道具（_app-shell/base.js から入れたもの） ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const pad2=n=>String(n).padStart(2,'0');
+const WD='日月火水木金土';
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const jpD=s=>{if(!s)return '';const d=parseD(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+let toastT;
+function toast(msg,btn,fn){const t=$('#toast');$('#toastMsg').textContent=msg;const b=$('#toastBtn');
+  if(btn){b.textContent=btn;b.classList.remove('hide');b.onclick=()=>{t.classList.remove('on');fn&&fn()}}else b.classList.add('hide');
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),btn?6000:2200)}
+function download(name,text,type='application/json'){const blob=text instanceof Blob?text:new Blob([text],{type:type+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function downloadCSV(name,rows){download(name,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv')}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept||'';
+  i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const r=new FileReader();r.onload=()=>res({name:f.name,text:r.result});r.readAsText(f)};i.click()})}
+/* ダイアログ：html を出して、ボタンの data-v を返す */
+function dialogOpen(title,body,buttons=[['閉じる','ghost','close']],onOpen){
+  return new Promise(res=>{const d=$('#dlg');
+    d.innerHTML=`<div class="dlg-h">${title}</div><div class="dlg-b">${body}</div><div class="dlg-f">${buttons.map(([t,c,v])=>`<button class="btn ${c}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    d.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&b.parentElement.classList.contains('dlg-f')){const bi=[...b.parentElement.children].indexOf(b);const v=buttons[bi]&&buttons[bi][2]!==undefined?buttons[bi][2]:b.dataset.v;const data={};$$('[name]',d).forEach(el=>data[el.name]=el.type==='checkbox'?el.checked:el.value);d.close();res({v,data})}};
+    d.oncancel=()=>res({v:'close',data:{}});
+    d.showModal();onOpen&&onOpen(d)})}
+async function confirmBox(msg,ok='OK',cls='main'){const r=await dialogOpen('確認',`<div style="white-space:pre-wrap;font-weight:700">${esc(msg)}</div>`,[['やめる','ghost','no'],[ok,cls,'yes']]);return r.v==='yes'}
+/* 印刷：#print に html を入れて印刷 */
+function printHTML(html,page='A4 portrait',margin='10mm'){
+  $('#print').innerHTML=html;let st=$('#pagecss');if(!st){st=document.createElement('style');st.id='pagecss';document.head.appendChild(st)}
+  st.textContent=`@page{size:${page};margin:${margin}}`;setTimeout(()=>window.print(),80)}
+/* 名簿の貼り付けを1行1人に（番号・タブ・カンマ区切りでもOK） */
+function parseRoster(text){return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+  const cells=l.split(/\t|,|，/).map(s=>s.trim()).filter(Boolean);let no='',name=cells[0]||'';
+  if(cells.length>=2&&/^\d+$/.test(cells[0])){no=cells[0];name=cells[1]}else{const m=l.match(/^(\d+)[\s.．、:：]+(.+)$/);if(m){no=m[1];name=m[2].trim()}}
+  return {no:no||String(i+1),name}}).filter(r=>r.name)}
+function registerSW(){if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* ===== このアプリ ===== */
+const KEY='wariai-zu.v1';
+function defaults(){return {v:1,tab:'make',mk:{moto:'800',kura:'',wari:'35%'},hi:{tot:'4200',a:'4',b:'3',na:'姉',nb:'妹'},sp:{d:'',t:'3',v:'60',ut:'時間',ud:'km'},q:null,stat:{ok:0,n:0},types:['kura','wari','moto']}}
+let S=defaults();
+function load(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)S={...defaults(),...j}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const pick=a=>a[ri(0,a.length-1)];
+const rnd=(x,d=6)=>+(+x).toFixed(d);
+// 割合の読み取り：35% / 0.35 / 3割5分
+function readRate(s){s=String(s).normalize('NFKC').replace(/\s/g,'');if(!s)return null;let m;if((m=/^([\d.]+)%$/.exec(s)))return +m[1]/100;if((m=/^(?:(\d+)割)?(?:(\d+)分)?(?:(\d+)厘)?$/.exec(s))&&(m[1]||m[2]||m[3]))return (+(m[1]||0))/10+(+(m[2]||0))/100+(+(m[3]||0))/1000;if(/^\d+\/\d+$/.test(s)){const [a,b]=s.split('/');return a/b}if(/^[\d.]+$/.test(s))return +s;return NaN}
+const readNum=s=>{s=String(s).normalize('NFKC').replace(/[,\s円人個kmgLmL%]/g,'');if(!s)return null;const v=+s;return isFinite(v)?v:NaN};
+const pct=r=>`${rnd(r*100,4)}%`;const buai=r=>{const p=Math.round(r*1000);const w=Math.floor(p/100),b=Math.floor(p%100/10),r2=p%10;if(Math.abs(r*1000-p)>1e-6)return '';return `${w?w+'割':''}${b?b+'分':''}${r2?r2+'厘':''}`||'0割'};
+// 数直線図
+function dnlSVG(o){// o:{moto,kura,wari,unit,unk:'moto'|'kura'|'wari', topLab, botLab}
+ const W=720,H=190,ml=60,mr=40;const r=o.wari;const maxR=Math.max(1,r)*1.12;const X=v=>ml+v/maxR*(W-ml-mr);const yT=60,yB=135;
+ const tv=v=>o.unk&&o.unk===v?'？':'';let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">`;
+ s+=`<text x="10" y="${yT+5}" font-size="14" font-weight="bold" fill="#9a3412">${o.topLab||'量'}</text><text x="10" y="${yB+5}" font-size="14" font-weight="bold" fill="#9a3412">${o.botLab||'割合'}</text>`;
+ for(const y of [yT,yB])s+=`<line x1="${ml}" y1="${y}" x2="${W-mr+20}" y2="${y}" stroke="#0f172a" stroke-width="2"/>`;
+ const mark=(v,top,bot,col,up)=>{const x=X(v);s+=`<line x1="${x}" y1="${yT-8}" x2="${x}" y2="${yB+8}" stroke="${col}" stroke-width="1.5" stroke-dasharray="${v===0?'':'4 3'}"/><line x1="${x}" y1="${yT-8}" x2="${x}" y2="${yT+8}" stroke="#0f172a" stroke-width="2"/><line x1="${x}" y1="${yB-8}" x2="${x}" y2="${yB+8}" stroke="#0f172a" stroke-width="2"/>`;
+  s+=`<text x="${x}" y="${yT-16-(up||0)}" text-anchor="middle" font-size="17" font-weight="bold" fill="${top==='？'?'#dc2626':'#0f172a'}">${top}</text><text x="${x}" y="${yB+28+(up||0)}" text-anchor="middle" font-size="17" font-weight="bold" fill="${bot==='？'?'#dc2626':'#0f172a'}">${bot}</text>`};
+ mark(0,'0','0','#0f172a');const close=Math.abs(X(1)-X(r))<60;
+ mark(1,o.unk==='moto'?'？':`${o.moto}${o.unit||''}`,'1','#ea580c');if(Math.abs(r-1)>1e-9)mark(r,o.unk==='kura'?'？':`${o.kura}${o.unit||''}`,o.unk==='wari'?'？':o.wlab||rnd(r,4),'#2563eb',close?18:0);
+ s+=`<text x="${X(1)}" y="${yB+48+(close?0:0)}" text-anchor="middle" font-size="11" fill="#ea580c">もとにする量</text>`;if(Math.abs(r-1)>1e-9)s+=`<text x="${X(r)}" y="${yT-38-(close?18:0)}" text-anchor="middle" font-size="11" fill="#2563eb">くらべる量</text>`;
+ // 矢印（×割合）
+ s+=`<path d="M${X(1)} ${yB+56}" />`;return s+'</svg>'}
+function tapeSVG(parts,names,tot,unit,unkIdx){const W=720,H=150,ml=40;const sum=parts.reduce((a,b)=>a+b,0);const Lw=W-ml*2;let x=ml;let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">`;const cols=['#fed7aa','#bfdbfe','#bbf7d0','#fde68a'];
+ parts.forEach((p,i)=>{const w=p/sum*Lw;for(let k=0;k<p;k++){const cw=w/p;s+=`<rect x="${x+k*cw}" y="50" width="${cw}" height="42" fill="${cols[i%4]}" stroke="#9a3412" stroke-width="${k===0?2:0.8}"/>`}s+=`<text x="${x+w/2}" y="40" text-anchor="middle" font-size="15" font-weight="bold">${esc(names[i]||'')} ${p}</text>`;
+  const val=tot!=null?tot*p/sum:null;s+=`<text x="${x+w/2}" y="118" text-anchor="middle" font-size="15" font-weight="bold" fill="${unkIdx===i?'#dc2626':'#334155'}">${unkIdx===i?'？':val!=null?rnd(val,3)+unit:''}</text>`;x+=w});
+ s+=`<path d="M${ml} 130 v8 h${Lw} v-8" fill="none" stroke="#334155"/><text x="${W/2}" y="${H-1}" text-anchor="middle" font-size="14" font-weight="bold">${unkIdx===-1?'全体 ？':tot!=null?'全体 '+rnd(tot,3)+unit:''}</text>`;return s+'</svg>'}
+// ---- 図をつくる
+function vMake(){const m=S.mk;const moto=readNum(m.moto),kura=readNum(m.kura),wari=readRate(m.wari);const given=[moto!=null&&!isNaN(moto),kura!=null&&!isNaN(kura),wari!=null&&!isNaN(wari)];const n=given.filter(Boolean).length;let out='',dia='';
+ if(n===2){let M=moto,K=kura,R=wari,unk,ex;if(!given[0]){M=K/R;unk='moto';ex=`もとにする量 ＝ くらべる量 ÷ 割合 ＝ ${K} ÷ ${rnd(R,6)} ＝ <span class="ans">${rnd(M,4)}</span>`}else if(!given[1]){K=M*R;unk='kura';ex=`くらべる量 ＝ もとにする量 × 割合 ＝ ${M} × ${rnd(R,6)} ＝ <span class="ans">${rnd(K,4)}</span>`}else{R=K/M;unk='wari';ex=`割合 ＝ くらべる量 ÷ もとにする量 ＝ ${K} ÷ ${M} ＝ <span class="ans">${rnd(R,6)}</span>（${pct(R)}${buai(R)?'・'+buai(R):''}）`}
+  if(isFinite(M)&&isFinite(R)&&R>0&&M>0){dia=`<div class="zu">${dnlSVG({moto:rnd(M,4),kura:rnd(K,4),wari:R,unk,wlab:unk==='wari'?'？':m.wari})}</div>`;out=`<div class="note" style="margin-top:10px;font-size:17px">${ex}</div>`}else out='<div class="warnbox">0 や負の数では計算できません</div>'}
+ else if(n===3)out='<div class="warnbox">どれか1つを空らんにしてください（その値を求めます）</div>';else out='<p class="muted">2つ入れると、残りの1つを求めて図をかきます。</p>';
+ $('#main').innerHTML=`<div class="card"><h2>割合の数直線図</h2><div class="three">${[['moto','もとにする量（1にあたる量）','例 800'],['kura','くらべる量','例 280'],['wari','割合（% ・小数・歩合）','例 35%、0.35、3割5分']].map(([k,l,p])=>`<div class="box"><div class="lb">${l}</div><input class="inp" data-mk="${k}" value="${esc(m[k])}" placeholder="${p}"></div>`).join('')}</div>
+ <div class="row" style="margin-top:8px"><button class="btn sm ghost" data-act="mkclr">空にする</button></div>${dia}${out}</div>
+ <div class="card"><h2>比で分ける（テープ図）</h2><div class="row"><span>全体</span><input class="inp" data-hi="tot" value="${esc(S.hi.tot)}" style="width:110px"><span>を</span><input class="inp" data-hi="na" value="${esc(S.hi.na)}" style="width:70px"><span>と</span><input class="inp" data-hi="nb" value="${esc(S.hi.nb)}" style="width:70px"><span>で</span><input class="inp" data-hi="a" value="${esc(S.hi.a)}" style="width:60px"><span>：</span><input class="inp" data-hi="b" value="${esc(S.hi.b)}" style="width:60px"><span>に分ける</span></div>${hiView()}</div>
+ <div class="card"><h2>速さ・時間・道のり（数直線図）</h2><div class="three">${[['v','速さ（1時間あたり）'],['t','時間'],['d','道のり']].map(([k,l])=>`<div class="box"><div class="lb">${l}</div><input class="inp" data-sp="${k}" value="${esc(S.sp[k])}"></div>`).join('')}</div>${spView()}</div>
+ <div class="card"><h2>言いかえ表</h2><div class="tblw"><table class="t pc"><tr><th>小数</th>${[1,0.5,0.25,0.1,0.35,0.08,1.2].map(v=>`<td>${v}</td>`).join('')}</tr><tr><th>百分率</th>${[1,0.5,0.25,0.1,0.35,0.08,1.2].map(v=>`<td>${pct(v)}</td>`).join('')}</tr><tr><th>歩合</th>${[1,0.5,0.25,0.1,0.35,0.08,1.2].map(v=>`<td>${buai(v)}</td>`).join('')}</tr><tr><th>分数</th><td>1</td><td>1/2</td><td>1/4</td><td>1/10</td><td>7/20</td><td>2/25</td><td>6/5</td></tr></table></div></div>`}
+function hiView(){const h=S.hi;const T=readNum(h.tot),a=readNum(h.a),b=readNum(h.b);if(!(a>0&&b>0))return '<p class="muted small">比を入れてください</p>';const ok=T>0;return `<div class="zu" style="margin-top:8px">${tapeSVG([a,b],[h.na,h.nb],ok?T:null,'')}</div>${ok?`<div class="note" style="margin-top:8px">全体を ${a}＋${b}＝${a+b} とみる。1目もり ＝ ${T} ÷ ${a+b} ＝ ${rnd(T/(a+b),4)}<br>${esc(h.na)}：${rnd(T/(a+b),4)} × ${a} ＝ <span class="ans">${rnd(T*a/(a+b),4)}</span>　${esc(h.nb)}：${rnd(T/(a+b),4)} × ${b} ＝ <span class="ans">${rnd(T*b/(a+b),4)}</span><br>（${esc(h.na)}は全体の ${a}/${a+b}）</div>`:''}`}
+function spView(){const p=S.sp;const v=readNum(p.v),t=readNum(p.t),d=readNum(p.d);const g=[v,t,d].map(x=>x!=null&&!isNaN(x)&&x>0);if(g.filter(Boolean).length!==2)return '<p class="muted small">2つ入れると残りを求めます（1つは空らんに）。</p>';let V=v,T=t,D=d,unk,ex;
+ if(!g[0]){V=D/T;unk='moto';ex=`速さ ＝ 道のり ÷ 時間 ＝ ${D} ÷ ${T} ＝ <span class="ans">${rnd(V,4)}</span>`}else if(!g[1]){T=D/V;unk='wari';ex=`時間 ＝ 道のり ÷ 速さ ＝ ${D} ÷ ${V} ＝ <span class="ans">${rnd(T,4)}</span>`}else{D=V*T;unk='kura';ex=`道のり ＝ 速さ × 時間 ＝ ${V} × ${T} ＝ <span class="ans">${rnd(D,4)}</span>`}
+ return `<div class="zu" style="margin-top:8px">${dnlSVG({moto:rnd(V,4),kura:rnd(D,4),wari:T,unk,topLab:'道のり',botLab:'時間',wlab:unk==='wari'?'？':T})}</div><div class="note" style="margin-top:8px">${ex}</div>`}
+// ---- 練習
+const QT={
+ kura:()=>{const c=pick([['定価',pick([800,1200,2400,3000,4500]),'円',pick([0.2,0.25,0.3,0.4,0.15]),'の %P にあたる金額は何円ですか。'],['クラスの人数',pick([30,32,35,40]),'人',pick([0.4,0.25,0.6,0.2]),'の %P が自転車通学です。自転車通学は何人ですか。'],['ジュース',pick([500,1000,1500]),'mL',pick([0.3,0.12,0.2,0.08]),'の %P が果汁です。果汁は何mLですか。']]);const [nm,M,u,R,tail]=c;const useB=Math.random()<.25;return {type:'kura',text:`${nm} ${M}${u} ${tail.replace('%P',useB&&buai(R)?buai(R):pct(R))}`,nums:[{v:M,s:`${M}${u}`,role:'moto'},{v:R,s:useB&&buai(R)?buai(R):pct(R),role:'wari'}],ans:rnd(M*R,4),unit:u,M,K:M*R,R}},
+ wari:()=>{const c=pick([['定員',pick([40,50,60,80]),'人のバスに','人が乗っています。乗車率は何%ですか。','人'],['テストで',pick([20,25,40,50]),'問中','問正解しました。正答率は何%ですか。','問'],['',pick([200,250,400,500]),'g の食塩水に食塩が','g とけています。食塩の割合は何%ですか。','g']]);const [a,M,b,tail,u]=c;let R;do R=pick([0.15,0.2,0.25,0.4,0.6,0.75,0.8,0.9,1.1,1.25]);while(Math.abs(M*R-Math.round(M*R))>1e-9||(u!=='g'&&R>1&&a.includes('テスト')));const K=rnd(M*R,4);return {type:'wari',text:`${a}${M}${b}${K}${tail}`,nums:[{v:M,s:`${M}${u}`,role:'moto'},{v:K,s:`${K}${u}`,role:'kura'}],ans:rnd(R*100,4),unit:'%',M,K,R,pctAns:true}},
+ moto:()=>{const c=pick([['ある品物を定価の %P で買ったら','円でした。定価は何円ですか。','円'],['畑の %P にあたる','㎡ にトマトを植えました。畑全体は何㎡ですか。','㎡'],['今月の入場者は先月の %P で','人でした。先月の入場者は何人ですか。','人']]);const R=pick([0.8,0.75,0.6,0.4,0.25,1.2,0.35]);const M=pick([400,600,800,1000,1200,2000]);const K=rnd(M*R,4);return {type:'moto',text:`${c[0].replace('%P',pct(R))}${K}${c[1]}`,nums:[{v:R,s:pct(R),role:'wari'},{v:K,s:`${K}${c[2]}`,role:'kura'}],ans:M,unit:c[2],M,K,R}}};
+const ROLE={moto:'もとにする量',kura:'くらべる量',wari:'割合'};
+const FORM={kura:'もとにする量 × 割合',wari:'くらべる量 ÷ もとにする量',moto:'くらべる量 ÷ 割合'};
+function newQ(){const t=pick(S.types.length?S.types:['kura']);const q=QT[t]();q.pick=q.nums.map(()=>'');q.step=1;q.f='';q.u='';q.done=false;S.q=q}
+function vQ(){if(!S.q)newQ();const q=S.q;const rolesOK=q.step>1;
+ const txt=q.nums.reduce((t,n,i)=>t.replace(n.s,`<span class="nm">${n.s}</span>`),esc(q.text).replace(/&amp;/g,'&'));
+ $('#main').innerHTML=`<div class="card"><div class="row">${[['kura','くらべる量を求める'],['wari','割合を求める'],['moto','もとにする量を求める']].map(([k,n])=>`<label class="chip"><input type="checkbox" class="tyC" value="${k}" ${S.types.includes(k)?'checked':''}> ${n}</label>`).join('')}</div></div>
+ <div class="card wp"><p>${txt}</p>
+ <div class="st ${q.step===1?'on':'dn'}"><b>① それぞれの数は何にあたる？</b><div class="row" style="margin-top:6px">${q.nums.map((n,i)=>`<span class="nm">${n.s}</span><select class="inp" data-role="${i}" style="width:auto" ${q.step>1?'disabled':''}><option value="">えらぶ</option>${Object.entries(ROLE).map(([k,v])=>`<option value="${k}" ${q.pick[i]===k?'selected':''}>${v}</option>`).join('')}</select>`).join('')}<button class="btn sm main" data-act="s1" ${q.step>1?'disabled':''}>決定</button></div>${q.m1||''}</div>
+ ${q.step>=2?`<div class="zu">${dnlSVG({moto:q.M,kura:q.K,wari:q.R,unk:q.type,unit:q.unit==='%'?'':q.unit,wlab:q.type==='wari'?'？':q.nums.find(n=>n.role==='wari')?.s})}</div>
+ <div class="st ${q.step===2?'on':'dn'}"><b>② 式は？（求めるのは ${ROLE[q.type]}）</b><div class="fb" style="margin-top:6px">${Object.entries(FORM).map(([k,v])=>`<button data-f="${k}" class="${q.step>2?(k===q.type?'ok':k===q.f?'ng':''):''}" ${q.step>2?'disabled':''}>${v}</button>`).join('')}</div>${q.m2||''}</div>`:''}
+ ${q.step>=3?`<div class="st ${q.done?'dn':'on'}"><b>③ 答え</b><div class="row" style="margin-top:6px"><input class="inp" id="aIn" style="width:150px;font-size:20px" value="${esc(q.u)}" ${q.done?'disabled':''}><span>${q.unit}</span><button class="btn sm main" data-act="s3" ${q.done?'disabled':''}>答え合わせ</button></div>${q.m3||''}</div>`:''}
+ <div class="row" style="margin-top:10px"><button class="btn ${q.done?'main':'ghost'}" data-act="qnext">次の問題</button></div></div>`}
+function vPr(){$('#main').innerHTML=`<div class="card"><h2>プリント（割合の文章題・数直線図のわくつき）</h2><div class="row"><button class="btn main" data-act="print">8問を印刷（答えつき）</button></div><p class="small muted">練習タブでえらんだ種類から出題します。各問に、かきこみ用の2本の数直線がつきます。</p></div>`}
+function printSheet(){const qs=[];for(let i=0;i<8;i++){const t=S.types[i%S.types.length]||'kura';qs.push(QT[t]())}const blank=`<svg viewBox="0 0 720 110" style="width:100%;height:auto"><line x1="40" y1="30" x2="700" y2="30" stroke="#333" stroke-width="2"/><line x1="40" y1="80" x2="700" y2="80" stroke="#333" stroke-width="2"/><text x="10" y="35" font-size="13">量</text><text x="4" y="85" font-size="13">割合</text></svg>`;
+ const one=(q,i,ans)=>`<div style="break-inside:avoid;border-bottom:1px dashed #aaa;padding:6px 0"><div>(${i+1}) ${esc(q.text)}</div>${ans?`<div style="color:#c00">${ROLE[q.type]} ＝ ${FORM[q.type]}　答え ${q.ans}${q.unit}</div>`:blank+'<div>式＿＿＿＿＿＿＿＿＿＿＿　答え＿＿＿＿＿</div>'}</div>`;
+ printHTML(`<h2>割合の文章題</h2><div style="text-align:right">（　）組（　）番　名前＿＿＿＿＿＿</div>${qs.map((q,i)=>one(q,i,false)).join('')}<div style="break-before:page"></div><h2>答え</h2>${qs.map((q,i)=>one(q,i,true)).join('')}`,'A4',10)}
+function render(){$('#tabs').innerHTML=[['make','図をつくる'],['q','練習'],['pr','プリント']].map(([k,n])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${n}</button>`).join('');$('#hdrR').innerHTML=S.tab==='q'?`<span class="badge on">${S.stat.ok} / ${S.stat.n} 正解</span>`:'';({make:vMake,q:vQ,pr:vPr})[S.tab]()}
+const ACT={mkclr(){S.mk={moto:'',kura:'',wari:''};save();render()},
+ s1(){const q=S.q;$$('[data-role]').forEach(s=>q.pick[+s.dataset.role]=s.value);if(q.pick.some(p=>!p))return toast('えらんでください');const ok=q.pick.every((p,i)=>p===q.nums[i].role);if(ok){q.step=2;q.m1=''}else q.m1=`<div class="warnbox" style="margin-top:6px">ちがうところがあります。「〜の」の前が もとにする量、％や割は 割合 です。</div>`;save();render()},
+ s3(){const q=S.q;q.u=$('#aIn').value;const v=readNum(q.u);if(v==null||isNaN(v))return toast('数を入れてください');const ok=Math.abs(v-q.ans)<1e-6*Math.max(1,q.ans);q.done=true;q.m3=`<div class="${ok?'note':'warnbox'}" style="margin-top:6px">${ok?'🎉 正解！':'ちがいます。'} ${ROLE[q.type]} ＝ ${FORM[q.type]} ＝ ${q.type==='kura'?`${q.M} × ${rnd(q.R,4)}`:q.type==='wari'?`${q.K} ÷ ${q.M} ＝ ${rnd(q.R,4)} → ${q.ans}%`:`${q.K} ÷ ${rnd(q.R,4)}`} ＝ <b>${q.ans}${q.unit}</b></div>`;S.stat.n++;if(ok)S.stat.ok++;save();render()},
+ qnext(){newQ();save();render()},print(){printSheet()}};
+document.addEventListener('click',e=>{const t=e.target;const tb=t.closest('[data-tab]');if(tb){S.tab=tb.dataset.tab;save();render();return}
+ const f=t.closest('[data-f]');if(f&&S.q.step===2){S.q.f=f.dataset.f;if(S.q.f===S.q.type){S.q.step=3;S.q.m2=''}else S.q.m2=`<div class="warnbox" style="margin-top:6px">図を見よう。求める「？」はどこ？ ${S.q.type==='kura'?'1 にあたる量の 割合倍':'？ × □ ＝ ○ の形から考えると…'}</div>`;save();render();return}
+ const a=t.closest('[data-act]');if(a&&ACT[a.dataset.act])ACT[a.dataset.act]()});
+document.addEventListener('input',e=>{const t=e.target;const foc=()=>{const sel=t.dataset.mk?`[data-mk="${t.dataset.mk}"]`:t.dataset.hi?`[data-hi="${t.dataset.hi}"]`:`[data-sp="${t.dataset.sp}"]`;const pos=t.selectionStart;const n=$(sel);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}};
+ if(t.dataset.mk){S.mk[t.dataset.mk]=t.value;save();render();foc()}else if(t.dataset.hi){S.hi[t.dataset.hi]=t.value;save();render();foc()}else if(t.dataset.sp){S.sp[t.dataset.sp]=t.value;save();render();foc()}});
+document.addEventListener('change',e=>{if(e.target.classList.contains('tyC')){S.types=$$('.tyC').filter(x=>x.checked).map(x=>x.value);if(!S.types.length)S.types=['kura'];newQ();save();render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='aIn')S.q.done?ACT.qnext():ACT.s3()});
+$('#logo').onclick=()=>{S.tab='make';render()};
+load();render();registerSW();
+
+/* バックアップ（このアプリのデータだけを書き出し・読みこみ） */
+(function(){const ft=document.querySelector('footer');if(!ft||ft.querySelector('.bk-btn'))return;
+const seg=location.pathname.split('/').filter(s=>s&&!/\.html?$/.test(s));const slug=decodeURIComponent(seg[seg.length-1]||'app');
+const mine=k=>k===slug||k.startsWith(slug+'.')||k.startsWith(slug+'-')||k.startsWith(slug+'_');
+const b=document.createElement('button');b.className='btn sm ghost bk-btn';b.textContent='💾 バックアップ';b.style.marginLeft='6px';ft.appendChild(b);
+b.onclick=async()=>{const keys=Object.keys(localStorage).filter(mine);const r=await dialogOpen('バックアップ',`<p>この端末に保存されている「${esc(document.title.split('｜')[0])}」のデータを、ファイルに書き出したり、書き出したファイルからもどしたりできます。</p><p class="small muted">いま保存されているデータ：${keys.length}件。写真など一部のアプリの画像は入りません。</p>`,[['とじる','ghost',0],['ファイルからもどす','',2],['書き出す','main',1]]);
+ if(r.v===1){const data={};keys.forEach(k=>data[k]=localStorage.getItem(k));const d=new Date();download(`${slug}_バックアップ_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,JSON.stringify({app:slug,at:d.toISOString(),data}))}
+ if(r.v===2){const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(f.text)}catch(e){toast('読みこめないファイルです');return}if(!o||!o.data||(o.app&&o.app!==slug)){toast('このアプリのバックアップではありません');return}if(!await confirmBox('いまのデータをバックアップの内容に置きかえます。よろしいですか？','もどす'))return;Object.keys(localStorage).filter(mine).forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(mine(k))localStorage.setItem(k,v)});location.reload()}}})();
+</script>
+<script>/*ZM ぞえもんのマーク*/(function(){if(document.querySelector('.zm-badge,.zm-foot'))return;const I='data:image/webp;base64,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';const st=document.createElement('style');st.textContent='.zm-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 2px;border:1px solid #e7e5e4;border-radius:999px;background:#fff;color:#57534e;font-size:12px;font-weight:700;white-space:nowrap;line-height:1}.zm-badge img{width:28px;height:28px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-foot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#78716c}.zm-foot img{width:22px;height:22px;border-radius:50%;border:1px solid #d6d3d1;display:block}@media print{.zm-badge,.zm-foot{display:none!important}}';document.head.appendChild(st);const h=document.querySelector('header.top');if(h){const b=document.createElement('span');b.className='zm-badge';b.title='ぞえもんの先生アプリ';b.innerHTML='<img src="'+I+'" alt="ぞえもん">ぞえもん';h.appendChild(b)}const f=document.querySelector('footer');if(f){const d=document.createElement('div');d.className='zm-foot';d.innerHTML='<img src="'+I+'" alt=""><span>ぞえもんの先生アプリ　© 2026 zoemon-lab</span>';f.appendChild(d)}})();/*/ZM*/</script>
+</body>
+</html>
