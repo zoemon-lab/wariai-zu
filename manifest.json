@@ -1,0 +1,27 @@
+{
+  "name": "ワリアイズ｜割合の図",
+  "short_name": "ワリアイズ",
+  "description": "「もとにする量・くらべる量・割合」のうち2つを入れると、上が量・下が割合の2本の数直線（数直線図）を目もりの比をそろえてかき、残り1つを式つきで求めます。比で分ける・比の値はテープ図、速さは道のりと時間の数直線。練習は、文章題の数がそれぞれ",
+  "id": "/wariai-zu/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#ea580c",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
